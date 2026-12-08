@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101018">
+  <title>Dungeon Slash - Prototype</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand">DUNGEON <span>SLASH</span></div>
+      <div class="stage-label">STAGE 01 <span>・</span> ABANDONED DEPTHS</div>
+      <button id="restart" class="restart">RESTART</button>
+    </header>
+    <section class="screen-wrap" aria-label="ゲーム画面">
+      <div id="class-select" class="class-select">
+        <div class="select-panel">
+          <div class="select-kicker">CHOOSE YOUR PATH</div>
+          <h1>職業を選択</h1>
+          <p>選んだ職業はエリアクリアまで変更できません。</p>
+          <div class="class-options">
+            <button class="class-card" data-class="swordsman">
+              <span class="class-icon">⚔</span><b>剣士</b>
+              <small>片手剣 / 3段コンボ</small>
+              <em>攻守のバランスに優れた標準型</em>
+            </button>
+            <button class="class-card" data-class="martial">
+              <span class="class-icon">✊</span><b>武闘家</b>
+              <small>拳 / 5段コンボ</small>
+              <em>低威力・高速連撃 / 長距離回避</em>
+            </button>
+            <button class="class-card" data-class="guardian">
+              <span class="class-icon">🛡</span><b>ガーディアン</b>
+              <small>槍と盾 / 長射程</small>
+              <em>長押しガード / 強力なカウンター</em>
+            </button>
+          </div>
+          <div class="select-note">職業はゲーム開始後に変更できません</div>
+        </div>
+      </div>
+      <canvas id="game" width="480" height="270"></canvas>
+      <div class="hud">
+        <div class="player-hud">
+          <div class="hud-name"><span id="class-name">ADVENTURER</span> <span>LV. 01</span></div>
+          <div class="bar"><i id="hp-fill"></i></div>
+          <div class="hud-small" id="hp-text">100 / 100</div>
+        </div>
+        <div class="objective" id="class-status">DEFEAT THE MONSTERS</div>
+      </div>
+      <div id="message" class="message">READY</div>
+    </section>
+    <section class="controls">
+      <div class="keyboard-help">
+        <b>KEYBOARD</b>
+        <span><kbd>A</kbd><kbd>D</kbd> MOVE</span>
+        <span><kbd>SPACE</kbd> JUMP</span>
+        <span><kbd>J</kbd> ATTACK</span>
+        <span><kbd>K</kbd> DODGE / HOLD GUARD</span>
+      </div>
+      <div class="mobile-help">スマホ：画面下のボタンで操作</div>
+    </section>
+    <div class="touch-ui">
+      <div class="touch-left">
+        <button data-control="left" aria-label="左へ">◀</button>
+        <button data-control="right" aria-label="右へ">▶</button>
+      </div>
+      <div class="touch-right">
+        <button data-control="dodge" class="dodge" aria-label="回避・長押しでガード">回避<br><small>長押し盾</small></button>
+        <button data-control="jump" class="jump" aria-label="ジャンプ">跳</button>
+        <button data-control="attack" class="attack" aria-label="攻撃">斬</button>
+      </div>
+    </div>
+    <footer>PROTOTYPE BUILD 0.3 <span>・</span> PIXEL ACTION</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
